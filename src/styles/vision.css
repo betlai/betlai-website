@@ -1,0 +1,213 @@
+/* ═════════════ our purpose & our vision ═════════════ */
+
+/* hero subheading */
+.hero__sub { font-family: var(--font-display); font-style: italic; font-size: clamp(1.6rem, 1.1rem + 1.8vw, 2.7rem); line-height: 1.12; color: var(--lime); margin: -0.5rem 0 1.4rem; }
+.hero--vision .hero__lead { max-width: 36rem; }
+
+/* ── vision 11 · closing statement ── */
+.vend__bg { position: absolute; inset: 0; z-index: 0; opacity: 0.24; }
+.vend__bg img { width: 100%; height: 100%; object-fit: cover; }
+.vend__bg::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, rgba(15, 43, 30, 0.2), rgba(15, 43, 30, 0.85) 80%); }
+.vend .container { position: relative; z-index: 1; }
+.vend__inner { max-width: 52rem; text-align: center; }
+.vend__inner h2 { font-size: clamp(2.5rem, 1.2rem + 4.2vw, 5rem); line-height: 1.04; letter-spacing: -0.015em; }
+.vend__inner .lead { margin: 1.4rem auto 0; max-width: 40rem; }
+.vend__actions { display: flex; flex-wrap: wrap; gap: 0.85rem; justify-content: center; margin-top: 2.2rem; }
+
+/* ── vision 1 · purpose ── */
+.vpurpose__grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+.vpurpose__copy h2 { font-size: clamp(1.9rem, 1.2rem + 2.4vw, 3.2rem); line-height: 1.1; }
+.vpurpose__copy .lead { margin: 1.2rem 0 1.9rem; max-width: 34rem; }
+@media (max-width: 900px) { .vpurpose__grid { grid-template-columns: 1fr; } .vpurpose__visual { max-width: 32.5rem; } }
+
+/* ── vision 3 · our vision ── */
+.vvision { padding-block: clamp(5.5rem, 11vw, 10rem); }
+.vvision__bg { position: absolute; inset: 0; z-index: 0; }
+.vvision__bg img { width: 100%; height: 100%; object-fit: cover; opacity: 0.34; }
+.vvision__bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(23, 61, 43, 0.94), rgba(23, 61, 43, 0.55) 70%, rgba(23, 61, 43, 0.4)); }
+.vvision__inner { position: relative; z-index: 1; max-width: 62rem; }
+.vvision__label { font-size: clamp(3rem, 1.4rem + 6vw, 6.4rem); line-height: 0.98; font-style: italic; font-weight: 400; color: var(--lime) !important; margin-bottom: 1.6rem; letter-spacing: -0.02em; }
+.vvision__quote { margin: 0; padding-left: clamp(1.1rem, 2.4vw, 2rem); border-left: 3px solid var(--lime); font-family: var(--font-display); font-size: clamp(1.45rem, 1rem + 1.9vw, 2.5rem); line-height: 1.28; color: var(--cream); max-width: 48rem; }
+
+/* ── vision 5 · long-term direction ── */
+.vdir__grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+.vdir__copy h2 { font-size: clamp(1.9rem, 1.2rem + 2.4vw, 3.2rem); line-height: 1.1; }
+.vdir__copy .lead { margin-top: 1.2rem; max-width: 38rem; }
+.vdir__points { margin-top: 2rem; display: grid; gap: 1.15rem; counter-reset: d; }
+.vdir__points li { position: relative; display: grid; gap: 0.1rem; padding-left: 3.4rem; counter-increment: d; }
+.vdir__points li::before { content: counter(d, decimal-leading-zero); position: absolute; left: 0; top: 0.05rem; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--forest); color: var(--lime); font-weight: 700; font-size: 0.82rem; }
+.vdir__points strong { color: var(--forest); font-size: 1.12rem; }
+.vdir__points span { color: var(--grey); line-height: 1.5; }
+.vdir__visual { justify-self: center; width: min(100%, 27.5rem); }
+@media (max-width: 900px) { .vdir__grid { grid-template-columns: 1fr; } .vdir__visual { order: -1; } }
+
+/* ── vision 8 · future outlook ── */
+.vout__bg { position: absolute; inset: 0; z-index: 0; }
+.vout__bg img { width: 100%; height: 100%; object-fit: cover; opacity: 0.6; }
+.vout__bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(15, 43, 30, 0.9) 0%, rgba(15, 43, 30, 0.66) 55%, rgba(15, 43, 30, 0.5) 100%), linear-gradient(180deg, rgba(15, 43, 30, 0.5), rgba(15, 43, 30, 0) 28%, rgba(15, 43, 30, 0) 72%, rgba(15, 43, 30, 0.55)); }
+.vout .container { position: relative; z-index: 1; }
+.vout__steps { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.4rem, 3vw, 3rem); }
+.vout__steps::before { content: ""; position: absolute; left: 16.6%; right: 16.6%; top: 2.125rem; height: 1px; background: repeating-linear-gradient(90deg, rgba(169, 194, 154, 0.75) 0 0.5rem, transparent 0.5rem 1rem); }
+.vout__step { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.7rem; }
+.vout__node { position: relative; z-index: 1; display: grid; place-items: center; width: 4.25rem; height: 4.25rem; border-radius: 50%; background: var(--lime); color: var(--forest); font-size: 1.6rem; box-shadow: 0 0 0 0.5rem rgba(200, 220, 86, 0.16); }
+.vout__step h3 { color: var(--cream); font-size: 1.45rem; margin-top: 0.4rem; }
+.vout__step p { color: rgba(248, 246, 239, 0.86); font-size: 1.06rem; line-height: 1.55; max-width: 22rem; }
+@media (max-width: 760px) { .vout__steps { grid-template-columns: 1fr; gap: 2.2rem; } .vout__steps::before { display: none; } }
+
+/* ── vision 9 · where BETLAI aims to grow ── */
+.vgrow__band { margin-bottom: 2.4rem; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-float); }
+.vgrow__band .reveal__clip { display: block; }
+.vgrow__band img { display: block; width: 100%; aspect-ratio: 16 / 5; object-fit: cover; }
+.vgrow__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.4rem; }
+.vgrow__item { display: grid; gap: 0.6rem; align-content: start; padding-top: 1.5rem; border-top: 1px solid rgba(23, 61, 43, 0.2); }
+.vgrow__icon { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: var(--forest); color: var(--lime); font-size: 1.15rem; margin-bottom: 0.3rem; }
+.vgrow__item h3 { color: var(--forest); font-size: 1.28rem; }
+.vgrow__item p { color: var(--grey); font-size: 1.02rem; line-height: 1.55; }
+@media (max-width: 1000px) { .vgrow__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .vgrow__grid { grid-template-columns: 1fr; } .vgrow__band img { aspect-ratio: 16 / 8; } }
+
+/* ── vision 10 · brand philosophy ── */
+.vbrand__grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; margin-bottom: clamp(2.4rem, 5vw, 4rem); }
+.vbrand__copy h2 { font-size: clamp(1.9rem, 1.2rem + 2.4vw, 3.2rem); line-height: 1.1; }
+.vbrand__copy .lead { max-width: 38rem; }
+.vbrand__leaf { display: grid; place-items: center; }
+.vbrand__stage { position: relative; display: grid; place-items: center; width: min(100%, 23.75rem); aspect-ratio: 1 / 1; }
+.vbrand__glow { position: absolute; inset: 4%; border-radius: 50%; background: radial-gradient(circle at 50% 45%, rgba(200, 220, 86, 0.55), rgba(200, 220, 86, 0.12) 55%, transparent 72%); }
+.vbrand__leafimg { position: relative; width: 62%; height: auto; filter: drop-shadow(0 1.875rem 1.75rem rgba(23, 61, 43, 0.35)); transform-origin: 50% 90%; animation: vleaf 9s ease-in-out infinite alternate; }
+@keyframes vleaf { from { transform: rotate(-5deg) translateY(0.25rem); } to { transform: rotate(5deg) translateY(-0.5rem); } }
+[data-motion="reduced"] .vbrand__leafimg { animation: none; transform: rotate(-3deg); }
+@media (max-width: 900px) { .vbrand__grid { grid-template-columns: 1fr; } .vbrand__stage { width: min(70%, 18.75rem); } }
+.vbrand__values { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.2rem; }
+.vbrand__value { display: grid; gap: 0.6rem; align-content: start; background: #fff; border: 1px solid rgba(23, 61, 43, 0.06); border-radius: var(--radius); padding: 1.8rem 1.5rem 1.7rem; box-shadow: var(--shadow-card); transition: transform 0.6s var(--ease-out), box-shadow 0.6s; }
+.vbrand__value:hover { transform: translateY(-0.375rem); box-shadow: 0 2.125rem 3.75rem -1.875rem rgba(23, 61, 43, 0.55); }
+.vbrand__icon { display: grid; place-items: center; width: 3.125rem; height: 3.125rem; border-radius: 50%; background: var(--forest); color: var(--lime); font-size: 1.2rem; margin-bottom: 0.3rem; }
+.vbrand__value h3 { color: var(--forest); font-size: 1.28rem; }
+.vbrand__value p { color: var(--grey); font-size: 1.02rem; line-height: 1.5; }
+@media (max-width: 1000px) { .vbrand__values { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .vbrand__values { grid-template-columns: 1fr; } }
+.vbrand__stand { margin-top: clamp(2.4rem, 5vw, 3.6rem); }
+.vbrand__standlabel { font-weight: 700; font-size: 0.78rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--brand); margin-bottom: 1rem; }
+.vbrand__chips { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.vbrand__chips li { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.05rem 0.5rem 0.85rem; border-radius: 62.4375rem; border: 1px solid rgba(23, 61, 43, 0.2); background: rgba(23, 61, 43, 0.04); color: var(--forest); font-weight: 700; font-size: 0.95rem; }
+.vbrand__chips .icon { color: var(--brand); }
+
+/* ═════════════ home: vision block buttons ═════════════ */
+.vision-intro__actions { display: flex; flex-wrap: wrap; gap: 0.85rem; }
+
+/* ───────────── logo trademark mark (®) */
+.reg-mark { display: block; flex: none; }
+.brandmark__reg { position: absolute; top: 1px; width: 0.8125rem; height: 0.8125rem; transition: opacity 0.35s; pointer-events: none; }
+.brandmark__reg--pill { left: calc(100% + 2px); color: var(--lime); opacity: 1; }
+.brandmark__reg--plain { left: 6.9375rem; color: var(--forest); opacity: 0; }
+.site-header[data-scrolled]:not([data-open]) .brandmark__reg--pill { opacity: 0; }
+.site-header[data-scrolled]:not([data-open]) .brandmark__reg--plain { opacity: 1; }
+.site-footer__logowrap { position: relative; display: inline-block; }
+.site-footer__reg { position: absolute; left: calc(100% + 0.25rem); top: 3px; width: 1.125rem; height: 1.125rem; color: var(--lime); }
+
+/* ───────────── contact chapter */
+.contact-page { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+.contact-page__info h2 { font-size: clamp(1.9rem, 1.3rem + 2vw, 3rem); margin: 0.4rem 0 1.6rem; }
+.contact-page__list { display: grid; gap: 1.3rem; }
+.contact-page__list li { display: flex; gap: 1rem; align-items: flex-start; }
+.contact-page__list .icon { color: var(--brand); margin-top: 0.5rem; }
+.contact-page__list small { display: block; font-weight: 700; font-size: 0.68rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--brand); margin-bottom: 0.2rem; }
+.contact-page__list a { font-weight: 700; font-size: 1.2rem; overflow-wrap: anywhere; color: var(--forest); }
+.contact-page__list a:hover { color: var(--brand); }
+.contact-page__list span { font-size: 1.05rem; line-height: 1.5; }
+.contact-page__social { margin-top: 2.2rem; }
+.contact-page__social ul { display: flex; gap: 0.8rem; margin-top: 0.8rem; flex-wrap: wrap; }
+.contact-page__social li { margin: 0; }
+.contact-page__social a { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; border: 1.5px solid rgba(23, 61, 43, 0.3); color: var(--forest); transition: background 0.3s, color 0.3s, border-color 0.3s, transform 0.35s var(--ease-out); }
+.contact-page__social a:hover { background: var(--forest); border-color: var(--forest); color: var(--lime); transform: translateY(-3px); }
+.contact-page__form { background: #fff; border-radius: 1.75rem; padding: clamp(1.4rem, 3.2vw, 2.8rem); box-shadow: 0 2.5rem 5rem -3.125rem rgba(23, 61, 43, 0.45); border: 1px solid rgba(23, 61, 43, 0.08); }
+@media (max-width: 900px) { .contact-page { grid-template-columns: 1fr; } }
+
+/* ───────────── "A shared future": thick green, in step with the section before it */
+.eco--green { background: radial-gradient(47.5rem 30rem at 88% 52%, rgba(39, 115, 43, 0.42), transparent 70%), var(--forest); border-top: 1px solid rgba(248, 246, 239, 0.1); }
+.eco--green .eyebrow { color: var(--lime); }
+.eco--green .eco__copy .lead { color: rgba(248, 246, 239, 0.86); }
+
+/* ───────────── hero photo: the backlit leaf sits to the right of the headline */
+.hero--vision .hero__bg { background: #2a4528; }
+.hero--vision .hero__bg img { object-position: 50% 42%; transform: translateX(20%); -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 34%); mask-image: linear-gradient(90deg, transparent 0, #000 34%); }
+.hero--vision .hero__veil { background: linear-gradient(90deg, rgba(15, 43, 30, 0.82) 0%, rgba(15, 43, 30, 0.5) 45%, rgba(15, 43, 30, 0.08) 80%, rgba(15, 43, 30, 0) 100%), linear-gradient(180deg, rgba(15, 43, 30, 0.5), rgba(15, 43, 30, 0) 28%, rgba(15, 43, 30, 0) 70%, rgba(15, 43, 30, 0.5)); }
+@media (max-width: 900px) {
+  .hero--vision .hero__bg img { transform: none; object-position: 40% 40%; -webkit-mask-image: none; mask-image: none; }
+  .hero--vision .hero__veil { background: linear-gradient(180deg, rgba(15, 43, 30, 0.7), rgba(15, 43, 30, 0.45) 45%, rgba(15, 43, 30, 0.6)); }
+}
+@media (max-width: 520px) { .eco--green .orbit { transform: scale(0.82); margin-block: -1.4rem; } }
+
+/* ───────────── About hero: a droplet falls, ripples spread over the photograph and the water becomes the picture card */
+/* the ring waves are drawn live over the background photograph (they are only there while the water moves) */
+.hero__water { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+/* the growing drop of water is drawn around the card, above the shading, and handed over to the real card when it is finished */
+.card-water-canvas { position: absolute; left: -4.5rem; top: -4.5rem; width: calc(100% + 9rem); height: calc(100% + 9rem); z-index: 2; pointer-events: none; }
+
+.hero-card { --t0: 0.25s; --t-fall: 1s; --fall: 32.5rem; --t-hit: calc(var(--t0) + var(--t-fall)); position: relative; width: 100%; }
+.orb-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* the card: the first rounded picture, with its soft shadow fixed at 20 % */
+.hero-card__photo .tilt__body { border-radius: 1.625rem; border: 0; overflow: visible; box-shadow: none; }
+.card-liquid { border-radius: 1.625rem; filter: drop-shadow(0 1.625rem 2.125rem rgba(0, 0, 0, 0.2)); }
+.hero-card.is-play:not(.is-done) .card-liquid { filter: url(#orb-liquid) drop-shadow(0 1.625rem 2.125rem rgba(0, 0, 0, 0.2)); }
+.card-reveal { position: relative; border-radius: 1.625rem; overflow: hidden; clip-path: inset(0 round 1.625rem); }
+.card-water { position: absolute; inset: 0; opacity: 0; pointer-events: none; background: radial-gradient(circle at 34% 26%, rgba(255, 255, 255, 0.8) 0, rgba(255, 255, 255, 0) 24%), radial-gradient(circle at 50% 54%, rgba(176, 232, 226, 0.6) 0, rgba(72, 164, 174, 0.66) 62%, rgba(20, 100, 116, 0.78) 100%); }
+
+/* before the script runs: hold the card back (it appears by itself after 4.5 s if the script never starts) */
+html:not([data-motion="reduced"]) .hero-card:not(.is-play):not(.is-done):not(.is-gl) .card-reveal { clip-path: inset(50% 50% 50% 50% round 50%); animation: card-failsafe 0.01s linear 4.5s forwards; }
+@keyframes card-failsafe { to { clip-path: inset(0 round 1.625rem); } }
+
+/* 1 · the droplet falls and flattens where it lands (the card's centre) */
+.orb-fx { position: absolute; left: 0; right: 0; top: 50%; aspect-ratio: 1; translate: 0 -50%; z-index: 3; pointer-events: none; }
+.orb-drop { width: 2.125rem; height: 2.75rem; position: absolute; left: 50%; top: 50%; margin: -2.75rem 0 0 -1.0625rem; transform-origin: 50% 100%; opacity: 0; filter: drop-shadow(0 0.25rem 0.4375rem rgba(0, 0, 0, 0.3)); }
+.hero-card.is-play .orb-drop { animation: orb-drop var(--t-fall) linear var(--t0) both; }
+@keyframes orb-drop {
+  0% { opacity: 1; transform: translateY(calc(var(--fall) * -1)) scale(0.88, 1.18); animation-timing-function: cubic-bezier(0.55, 0.05, 0.95, 0.62); }
+  91% { opacity: 1; transform: translateY(0) scale(0.94, 1.32); animation-timing-function: ease-out; }
+  100% { opacity: 0; transform: translateY(0) scale(1.9, 0.2); }
+}
+
+/* 2 · ripples spread outward from the point of impact (CSS version only) */
+.orb-ripple { position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(214, 244, 238, 0.8); box-shadow: 0 0 1rem rgba(190, 236, 230, 0.45), inset 0 0 1.125rem rgba(190, 236, 230, 0.3); opacity: 0; transform: scale(0.04); }
+.hero-card.is-play .orb-ripple { animation: orb-ripple 2.5s cubic-bezier(0.12, 0.55, 0.3, 1) calc(var(--t-hit) + var(--d, 0s)) both; }
+@keyframes orb-ripple { 0% { opacity: 0; transform: scale(0.04); } 6% { opacity: 0.95; } 100% { opacity: 0; transform: scale(1.62); } }
+
+/* a few small droplets thrown up by the impact */
+.orb-spray { position: absolute; left: 50%; top: 50%; width: 0.4375rem; height: 0.5625rem; margin: -0.5625rem 0 0 -3px; border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; background: radial-gradient(circle at 35% 30%, #fff, rgba(190, 236, 230, 0.85) 45%, rgba(60, 150, 160, 0.85)); opacity: 0; }
+.hero-card.is-play .orb-spray { animation: orb-spray 0.95s linear var(--t-hit) both; }
+@keyframes orb-spray {
+  0% { opacity: 0; translate: 0 0; scale: 0.5; animation-timing-function: ease-out; }
+  8% { opacity: 1; }
+  42% { translate: calc(var(--dx) * 0.62) calc(var(--h) * -1); scale: 1; animation-timing-function: ease-in; }
+  100% { opacity: 0; translate: var(--dx) calc(var(--h) * 0.3); scale: 0.7; }
+}
+
+/* 3 · the water widens into a circle, squares off into the card and resolves into the picture (CSS version) */
+.hero-card.is-play .card-reveal { animation: card-form 2.2s ease-out var(--t-hit) both; }
+@keyframes card-form {
+  0% { clip-path: inset(50% 50% 50% 50% round 50%); }
+  3% { clip-path: inset(46.1% 45.5% 46.1% 45.5% round 50%); }
+  12% { clip-path: inset(42.2% 41% 42.2% 41% round 50%); }
+  45% { clip-path: inset(6.5% 0% 6.5% 0% round 50%); }
+  100% { clip-path: inset(0% 0% 0% 0% round 1.625rem); }
+}
+.hero-card.is-play .card-img { animation: card-resolve 2.2s ease-out var(--t-hit) both; }
+@keyframes card-resolve {
+  0% { filter: blur(1.125rem) saturate(0.45) brightness(1.3); scale: 1.22; }
+  55% { filter: blur(0.375rem) saturate(0.85) brightness(1.1); scale: 1.08; }
+  100% { filter: blur(0) saturate(1) brightness(1); scale: 1; }
+}
+.hero-card.is-play .card-water { animation: card-water 2.2s ease var(--t-hit) both; }
+@keyframes card-water { 0% { opacity: 1; } 30% { opacity: 0.94; } 100% { opacity: 0; } }
+
+/* WebGL version: the water draws the growing drop; the real card stays hidden until it appears under it */
+.hero-card.is-gl:not(.is-handoff):not(.is-done) .card-liquid { opacity: 0; }
+.hero-card.is-gl .orb-ripple { display: none; }
+
+/* afterwards: the card floats gently, like the product packs */
+.hero-card.is-done .hero-card__photo { animation: card-bob 7s ease-in-out infinite, card-sway 11s ease-in-out infinite; }
+@keyframes card-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -0.5625rem; } }
+@keyframes card-sway { 0%, 100% { rotate: 0deg; } 25% { rotate: -1.3deg; } 75% { rotate: 1.3deg; } }
+html[data-motion="reduced"] .hero-card .hero-card__photo { animation: none; }
+html[data-motion="reduced"] .orb-fx { display: none; }
+@media (prefers-reduced-motion: reduce) { .hero-card.is-done .hero-card__photo { animation: none; } }

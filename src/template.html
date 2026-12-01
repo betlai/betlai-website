@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" class="js">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>%TITLE%</title>
+  <meta name="description" content="%DESCRIPTION%" />
+  <meta name="theme-color" content="#173D2B" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <link rel="canonical" href="%CANONICAL%" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="BETLAI PRIVATE LIMITED" />
+  <meta property="og:title" content="%TITLE%" />
+  <meta property="og:description" content="%DESCRIPTION%" />
+  <meta property="og:url" content="%CANONICAL%" />
+  <meta property="og:image" content="%OGIMAGE%" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="%TITLE%" />
+  <meta name="twitter:description" content="%DESCRIPTION%" />
+  <meta name="twitter:image" content="%OGIMAGE%" />
+  <link rel="icon" type="image/png" href="%BASE%favicon.png" />
+  <link rel="apple-touch-icon" href="%BASE%apple-touch-icon.png" />
+  <link rel="preload" as="font" type="font/woff" href="%BASE%assets/fonts/Caladea-Bold.woff" crossorigin />
+  <link rel="preload" as="font" type="font/woff" href="%BASE%assets/fonts/Carlito-Regular.woff" crossorigin />
+  <link rel="stylesheet" href="%BASE%%APP_CSS%" />
+  <!-- Visitor Analytics: Replace G-XXXXXXXXXX with your Google Analytics 4 Measurement ID -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX', { send_page_view: true });
+    // Non-blocking event helper safe a gast ad-blockers and missiytics
+    window.trackEvent = function (name, params) {
+      try {
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', name, params || {});
+        }
+      } catch (e) { }
+    };
+  </script>
+  <script>
+    try {
+      var m = localStorage.getItem("betlai-motion");
+      if (m === "reduced" || (!m && matchMedia("(prefers-reduced-motion: reduce)").matches)) document.documentElement.dataset.motion = "reduced";
+    } catch (e) { }
+  </script>
+  <noscript>
+    <style>
+      html:not(.js) .ls,
+      [data-motion="reduced"] .ls {
+        height: 100svh !important;
+      }
+    </style>
+  </noscript>
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Organization","name":"BETLAI PRIVATE LIMITED","brand":"Betlai","url":"https://www.betlaigroup.com","email":"betlaigroup@gmail.com","telephone":"+91 8807506070","address":{"@type":"PostalAddress","addressLocality":"Sivagangai","addressRegion":"Tamil Nadu","addressCountry":"IN"}}
+  </script>
+</head>
+
+<body data-initial="%INITIAL%">
+  <div id="root"><!--APP--></div>
+  <noscript>
+    <p style="padding:2rem;font-family:Georgia,serif">BETLAI PRIVATE LIMITED — Rooted in Tradition. Growing Through
+      Innovation. Please enable JavaScript for the full experience, or contact us at betlaigroup@gmail.com · 8807506070.
+    </p>
+  </noscript>
+  <script src="%BASE%%APP_JS%" defer></script>
+</body>
+
+</html>

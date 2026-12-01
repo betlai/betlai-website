@@ -1,0 +1,66 @@
+/* ───────────── Fonts: Caladea / Carlito are the open, metric-compatible twins of the deck's Cambria / Calibri ───────────── */
+@font-face { font-family: "Caladea"; font-weight: 400; font-style: normal; font-display: swap; src: url("./fonts/Caladea-Regular.woff") format("woff"); }
+@font-face { font-family: "Caladea"; font-weight: 400; font-style: italic; font-display: swap; src: url("./fonts/Caladea-Italic.woff") format("woff"); }
+@font-face { font-family: "Caladea"; font-weight: 700; font-style: normal; font-display: swap; src: url("./fonts/Caladea-Bold.woff") format("woff"); }
+@font-face { font-family: "Caladea"; font-weight: 700; font-style: italic; font-display: swap; src: url("./fonts/Caladea-BoldItalic.woff") format("woff"); }
+@font-face { font-family: "Carlito"; font-weight: 400; font-style: normal; font-display: swap; src: url("./fonts/Carlito-Regular.woff") format("woff"); }
+@font-face { font-family: "Carlito"; font-weight: 400; font-style: italic; font-display: swap; src: url("./fonts/Carlito-Italic.woff") format("woff"); }
+@font-face { font-family: "Carlito"; font-weight: 700; font-style: normal; font-display: swap; src: url("./fonts/Carlito-Bold.woff") format("woff"); }
+
+:root {
+  /* palette – exactly the deck's theme (slide master) */
+  --forest: #173D2B;      /* dk2 / accent1  */
+  --forest-2: #0F2B1E;    /* deeper tint of the same green for footers & depth */
+  --brand: #27732B;       /* accent3 – the logo green */
+  --sage: #73966B;        /* accent2 */
+  --sage-2: #4F7A4A;      /* accent5 */
+  --mist: #A9C29A;        /* accent6 */
+  --lime: #C8DC56;        /* logo pill */
+  --cream: #F8F6EF;       /* lt1 */
+  --sand: #E9DFC7;        /* lt2 */
+  --gold: #B8893A;        /* accent4 */
+  --ink: #252525;         /* dk1 */
+  --grey: #5A5A5A;
+  --white: #fff;
+
+  --font-display: "Caladea", "Cambria", Georgia, "Times New Roman", serif;
+  --font-body: "Carlito", "Calibri", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  --container: 112rem;                                   /* ceiling for the content width (the side gutters come on top) */
+  --gutter: clamp(1.25rem, 4vw, 1.9rem);                 /* phones: 20 → 30px each side */
+  --space-section: 4.5rem;
+  --radius: 1.125rem;
+  --radius-lg: 1.75rem;
+  --header-h: 4.75rem;
+
+  --ease-out: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.2, 1);
+  --t-page: 1100ms;
+
+  --shadow-card: 0 1px 0 rgba(23, 61, 43, 0.04), 0 1.5rem 3rem -1.75rem rgba(23, 61, 43, 0.45);
+  --shadow-float: 0 2.5rem 4.375rem -1.875rem rgba(10, 30, 20, 0.6);
+}
+
+@media (max-width: 640px) {
+  :root { --header-h: 4rem; }
+}
+
+/* ───────────── Breakpoints: 768 tablet · 1024 laptop · 1440 desktop (+ 1920 / 2560 / 3200 for the header) ─────────────
+   The page is one centred container: `.container { width: 100%; max-width: calc(var(--container) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter) }`.
+   Up to the ceiling the content simply fills the screen minus the gutters, so the side gaps stay a steady 4–5 % of the width
+   instead of growing on wide monitors; only the gutter and the section spacing change at each breakpoint. */
+@media (min-width: 768px) {                          /* tablet */
+  :root { --gutter: clamp(1.9rem, 4vw, 2.75rem); --space-section: clamp(4.5rem, 9vw, 6.5rem); }
+}
+@media (min-width: 1024px) {                         /* laptop */
+  :root { --gutter: clamp(2.75rem, 4.5vw, 4rem); --space-section: clamp(6rem, 8vw, 9rem); }
+}
+@media (min-width: 1440px) {                         /* desktop: gutters = 5 % of the width, so the content is 90 % of it */
+  :root { --gutter: 5vw; --space-section: clamp(7rem, 7vw, 10rem); }
+  /* Every size in the style sheets is in rem, so type, spacing, cards and images all grow together with the root size:
+     16px up to 1440, then ≈ 18px at 1920, 20.7px at 2560 and 24px from 3360 */
+  html { font-size: clamp(100%, calc(100% + (100vw - 1440px) * 0.004167), 150%); }
+}
+@media (min-width: 1920px) { :root { --header-h: 5.25rem; } }   /* large desktop */
+@media (min-width: 2560px) { :root { --header-h: 5.5rem; } }    /* wide / 4K */
+@media (min-width: 3200px) { :root { --header-h: 5.75rem; } }   /* ultra-wide */
