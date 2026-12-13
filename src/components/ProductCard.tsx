@@ -1,18 +1,22 @@
-import { PRODUCTS, type Product } from "../content";
+import { useCmsProducts, type DisplayProduct } from "../cms";
 import { Img, Tag, Tilt } from "./ui";
 import { Link } from "../router";
 import { scrollToId } from "../hooks";
 
 /** 3D product card: sand disc, packs floating forward on the Z axis, glare following the pointer. */
-export function ProductCard({ p, to, anchor }: { p: Product; to?: string; anchor?: boolean }) {
+export function ProductCard({ p, to, anchor }: { p: DisplayProduct; to?: string; anchor?: boolean }) {
   const inner = (
     <Tilt className="pcard" max={10} style={{ ["--accent" as string]: p.accent }}>
       <div className="pcard__stage">
         <span className="pcard__disc" aria-hidden="true" />
-        <div className={`pcard__packs pcard__packs--${p.images.length}`}>
-          {p.images.map((im, i) => (
-            <Img key={im.name} name={im.name} alt={im.alt} sizes="(max-width: 700px) 60vw, 22vw" className={`pcard__pack pcard__pack--${i}`} />
-          ))}
+        <div className={`pcard__packs pcard__packs--${p.remoteImage ? 1 : p.images.length}`}>
+          {p.remoteImage ? (
+            <img src={p.remoteImage} alt={p.name} className="pcard__pack pcard__pack--0" loading="lazy" decoding="async" />
+          ) : (
+            p.images.map((im, i) => (
+              <Img key={im.name} name={im.name} alt={im.alt} sizes="(max-width: 700px) 60vw, 22vw" className={`pcard__pack pcard__pack--${i}`} />
+            ))
+          )}
         </div>
       </div>
       <div className="pcard__body">
@@ -34,8 +38,11 @@ export function ProductCard({ p, to, anchor }: { p: Product; to?: string; anchor
   return <Link to={to ?? "/products"} className="pcard-link" aria-label={`${p.name}: view products`}>{inner}</Link>;
 }
 
-export const ProductCards = ({ anchor }: { anchor?: boolean }) => (
-  <div className="pcards">
-    {PRODUCTS.map((p) => <ProductCard key={p.id} p={p} anchor={anchor} />)}
-  </div>
-);
+export function ProductCards({ anchor }: { anchor?: boolean }) {
+  const products = useCmsProducts();
+  return (
+    <div className="pcards">
+      {products.map((p) => <ProductCard key={p.id} p={p} anchor={anchor} />)}
+    </div>
+  );
+}

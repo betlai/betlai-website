@@ -1,25 +1,30 @@
 import { BrewStage } from "../components/Flavours";
 import { ProductCards } from "../components/ProductCard";
 import { Button, Eyebrow, Icon, Img, PageHero, Reveal, SectionHead, Section, Tag, Tilt } from "../components/ui";
-import { CONSUMER_REASONS, LEAF_TO_VALUE, MORE_COMING, PRODUCTS, type Product } from "../content";
+import { CONSUMER_REASONS, LEAF_TO_VALUE, MORE_COMING } from "../content";
+import { useCmsProducts, type DisplayProduct } from "../cms";
 
 /** The first design's product stage: a sand disc, a slowly turning ring and the packs floating forward, tilting with the pointer. */
-function PackStage({ p }: { p: Product }) {
+function PackStage({ p }: { p: DisplayProduct }) {
   return (
     <Tilt className="stage3d" max={9} style={{ ["--accent" as string]: p.accent }}>
       <span className="stage3d__disc" aria-hidden="true" />
       <span className="stage3d__ring" aria-hidden="true" />
       <span className="stage3d__shadow" aria-hidden="true" />
-      <div className={`stage3d__packs stage3d__packs--${p.images.length}`}>
-        {p.images.map((im, i) => (
-          <Img key={im.name} name={im.name} alt={im.alt} sizes="(max-width: 700px) 60vw, 320px" className={`stage3d__pack stage3d__pack--${i}`} />
-        ))}
+      <div className={`stage3d__packs stage3d__packs--${p.remoteImage ? 1 : p.images.length}`}>
+        {p.remoteImage ? (
+          <img src={p.remoteImage} alt={p.name} className="stage3d__pack stage3d__pack--0" loading="lazy" decoding="async" />
+        ) : (
+          p.images.map((im, i) => (
+            <Img key={im.name} name={im.name} alt={im.alt} sizes="(max-width: 700px) 60vw, 320px" className={`stage3d__pack stage3d__pack--${i}`} />
+          ))
+        )}
       </div>
     </Tilt>
   );
 }
 
-function Showcase({ p, i }: { p: Product; i: number }) {
+function Showcase({ p, i }: { p: DisplayProduct; i: number }) {
   const flip = i % 2 === 1;
   return (
     <section id={p.id} className={`showcase showcase--${p.id} ${flip ? "is-flip" : ""}`} aria-labelledby={`${p.id}-h`}>
@@ -48,6 +53,7 @@ function Showcase({ p, i }: { p: Product; i: number }) {
 }
 
 export default function Products() {
+  const products = useCmsProducts();
   return (
     <>
       <PageHero
@@ -78,7 +84,7 @@ export default function Products() {
         </div>
       </Section>
 
-      {PRODUCTS.map((p, i) => <Showcase key={p.id} p={p} i={i} />)}
+      {products.map((p, i) => <Showcase key={p.id} p={p} i={i} />)}
 
       <Section tone="deep" labelledBy="products-why" className="why">
         <div className="container">
@@ -104,7 +110,7 @@ export default function Products() {
               <strong>{LEAF_TO_VALUE[0].title}</strong>
               <small>{LEAF_TO_VALUE[0].text}</small>
             </Reveal>
-            {PRODUCTS.map((p, i) => (
+            {products.map((p, i) => (
               <Reveal as="li" key={p.id} delay={(i + 1) * 140} className="l2v__node">
                 <span className="l2v__img l2v__img--pack"><Img name={p.images[0].name} alt={p.images[0].alt} sizes="(max-width: 700px) 40vw, 200px" /></span>
                 <strong>{p.name}</strong>
