@@ -19,6 +19,12 @@ export interface CmsPayload {
 const CmsCtx = createContext<CmsPayload | null>(null);
 export const useCms = () => useContext(CmsCtx);
 
+export function useCmsPage(slug: string) {
+  const cms = useCms();
+  const pages = Array.isArray(cms?.pages) ? cms.pages : [];
+  return pages.find((p: any) => p.slug === slug && p.status === "Published") as any;
+}
+
 /** Fetches live CMS data from betlai-admin on the client; static pre-rendered content renders immediately. */
 export function CmsProvider({ children }: { children: ReactNode }) {
   const [data, setData] = useState<CmsPayload | null>(null);

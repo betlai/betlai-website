@@ -5,9 +5,11 @@ import { HERO, MISSION, PILLARS, VALUE_JOURNEY, VISION } from "../content";
 import { useHeroFx } from "../hooks";
 import { asset } from "../config";
 import { CHAPTER_TOTAL } from "../routes";
+import { useCmsPage } from "../cms";
 
 export default function Home() {
   const fx = useHeroFx<HTMLElement>();
+  const page = useCmsPage("home");
 
   const heroBg = (
     <>
@@ -30,10 +32,10 @@ export default function Home() {
             <p className="lockup__tag">{HERO.eyebrow}</p>
           </div>
           <h1 className="hero__title hero__title--home">
-            <span className="line">{HERO.line1}</span>
+            <span className="line">{page?.heroHeading || HERO.line1}</span>
             <span className="line">{HERO.line2}</span>
           </h1>
-          <p className="hero__lead">{HERO.lead}</p>
+          <p className="hero__lead">{page?.heroText || HERO.lead}</p>
         </div>
       </div>
       <a className="scroll-cue" href="#story-scene" onClick={(e) => { e.preventDefault(); document.getElementById("story-scene")?.scrollIntoView({ behavior: "smooth" }); }} aria-label="Scroll to content">
