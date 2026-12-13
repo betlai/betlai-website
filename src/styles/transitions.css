@@ -1,0 +1,61 @@
+/*
+  3D chapter transition
+  ─────────────────────
+  Both pages become viewport-sized fixed layers for the duration of the turn. The page being left recedes
+  into the depth of the screen and swings away; the new chapter swings in from the opposite side and settles.
+  Direction follows the chapter order (forward = from the right, backward = from the left).
+*/
+.stage { position: relative; background: var(--forest-2); }
+.layer { position: relative; background: var(--cream); }
+.layer__inner { position: relative; }
+.layer__shade { position: absolute; inset: 0; z-index: 90; pointer-events: none; background: radial-gradient(120% 90% at 50% 40%, rgba(15, 43, 30, 0.35), rgba(8, 24, 16, 0.92)); opacity: 0; }
+
+.layer[data-state="entering"],
+.layer[data-state="leaving"] { position: fixed; inset: 0; overflow: hidden; backface-visibility: hidden; will-change: transform, opacity; transform-origin: 50% 50%; }
+.layer[data-state="leaving"] { z-index: 2; pointer-events: none; }
+.layer[data-state="entering"] { z-index: 3; }
+.layer[data-state="leaving"] .layer__inner { transform: translate3d(0, calc(var(--scroll, 0px) * -1), 0); }
+
+.stage[data-dir="fwd"] .layer[data-state="leaving"] { animation: out-fwd calc(var(--t-page) * 0.82) var(--ease-in-out) both; }
+.stage[data-dir="fwd"] .layer[data-state="entering"] { animation: in-fwd var(--t-page) var(--ease-out) calc(var(--t-page) * 0.12) both; }
+.stage[data-dir="back"] .layer[data-state="leaving"] { animation: out-back calc(var(--t-page) * 0.82) var(--ease-in-out) both; }
+.stage[data-dir="back"] .layer[data-state="entering"] { animation: in-back var(--t-page) var(--ease-out) calc(var(--t-page) * 0.12) both; }
+.layer[data-state="leaving"] .layer__shade { animation: shade calc(var(--t-page) * 0.82) var(--ease-in-out) both; }
+.layer[data-state="entering"] .layer__shade { animation: shade-in var(--t-page) var(--ease-out) calc(var(--t-page) * 0.12) both; }
+
+@keyframes out-fwd {
+  from { transform: perspective(118.75rem) translate3d(0, 0, 0) rotateY(0deg); opacity: 1; }
+  to   { transform: perspective(118.75rem) translate3d(-16%, 0, -32.5rem) rotateY(18deg); opacity: 0; }
+}
+@keyframes in-fwd {
+  from { transform: perspective(118.75rem) translate3d(34%, 0, -22.5rem) rotateY(-20deg); opacity: 0; }
+  55%  { opacity: 1; }
+  to   { transform: perspective(118.75rem) translate3d(0, 0, 0) rotateY(0deg); opacity: 1; }
+}
+@keyframes out-back {
+  from { transform: perspective(118.75rem) translate3d(0, 0, 0) rotateY(0deg); opacity: 1; }
+  to   { transform: perspective(118.75rem) translate3d(16%, 0, -32.5rem) rotateY(-18deg); opacity: 0; }
+}
+@keyframes in-back {
+  from { transform: perspective(118.75rem) translate3d(-34%, 0, -22.5rem) rotateY(20deg); opacity: 0; }
+  55%  { opacity: 1; }
+  to   { transform: perspective(118.75rem) translate3d(0, 0, 0) rotateY(0deg); opacity: 1; }
+}
+@keyframes shade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes shade-in { from { opacity: 0.9; } to { opacity: 0; } }
+
+/* the entering page's hero copy rises slightly after it lands: a cinematic reveal */
+.layer[data-state="entering"] .hero__copy > * { animation: copy-rise 1s var(--ease-out) calc(var(--t-page) * 0.55) both; }
+.layer[data-state="entering"] .hero__copy > *:nth-child(2) { animation-delay: calc(var(--t-page) * 0.62); }
+.layer[data-state="entering"] .hero__copy > *:nth-child(3) { animation-delay: calc(var(--t-page) * 0.7); }
+.layer[data-state="entering"] .hero__copy > *:nth-child(4) { animation-delay: calc(var(--t-page) * 0.78); }
+@keyframes copy-rise { from { opacity: 0; transform: translate3d(0, 1.625rem, 0); } to { opacity: 1; transform: none; } }
+
+/* reduced motion: a plain, quick cross-fade — no movement, no depth */
+[data-motion="reduced"] .stage .layer[data-state] { animation-name: none; }
+[data-motion="reduced"] .stage .layer[data-state="leaving"] { animation: xfade-out 0.28s linear both; }
+[data-motion="reduced"] .stage .layer[data-state="entering"] { animation: xfade-in 0.28s linear both; }
+[data-motion="reduced"] .layer__shade { display: none; }
+[data-motion="reduced"] .layer[data-state="entering"] .hero__copy > * { animation: none; }
+@keyframes xfade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes xfade-in { from { opacity: 0; } to { opacity: 1; } }
