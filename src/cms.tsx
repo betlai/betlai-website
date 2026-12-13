@@ -11,9 +11,9 @@ export function cmsImageUrl(filename: string): string {
 
 export interface CmsPayload {
   site?: Record<string, unknown>;
-  pages?: Record<string, unknown>;
+  pages?: Record<string, unknown> | unknown[];
   media?: Record<string, unknown> | unknown[];
-  brandingDraft?: Record<string, unknown>;
+  brandingDraft?: Record<string, unknown> | null;
 }
 
 const CmsCtx = createContext<CmsPayload | null>(null);
