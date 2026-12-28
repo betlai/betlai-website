@@ -115,6 +115,14 @@ export function Router({ initialPath, children }: { initialPath: string; childre
       setAnnounce(`${route.label} — chapter ${routeIndex(current) + 1} of ${ROUTES.length}`);
       const main = document.querySelector<HTMLElement>('.layer:not([data-state="leaving"]) main');
       main?.focus({ preventScroll: true });
+      const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
+      if (typeof gtag === "function") {
+        gtag("event", "page_view", {
+          page_path: route.path,
+          page_title: route.title,
+          page_location: window.location.href,
+        });
+      }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [current]);

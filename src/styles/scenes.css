@@ -25,7 +25,7 @@
   -webkit-mask-image: linear-gradient(180deg, #000 0, #000 var(--m0), rgba(0,0,0,0.984) var(--m1), rgba(0,0,0,0.896) var(--m2), rgba(0,0,0,0.725) var(--m3), rgba(0,0,0,0.5) var(--m4), rgba(0,0,0,0.275) var(--m5), rgba(0,0,0,0.104) var(--m6), rgba(0,0,0,0.016) var(--m7), transparent var(--edge));
   mask-image: linear-gradient(180deg, #000 0, #000 var(--m0), rgba(0,0,0,0.984) var(--m1), rgba(0,0,0,0.896) var(--m2), rgba(0,0,0,0.725) var(--m3), rgba(0,0,0,0.5) var(--m4), rgba(0,0,0,0.275) var(--m5), rgba(0,0,0,0.104) var(--m6), rgba(0,0,0,0.016) var(--m7), transparent var(--edge)); }
 .home-hero-bg .hero__bg { transform: scale(1.05); will-change: auto; }
-.hero--home { background: transparent; overflow: visible; }
+.hero--home { background: transparent; overflow: visible; align-items: flex-start; padding-top: calc(var(--header-h) + clamp(1.25rem, 3.5vh, 2.5rem)); }
 .hero--home .leaves { overflow: visible; }
 .home-flow:not(.home-flow--still) .scroll-cue { opacity: clamp(0, calc(1 - var(--hs, 0) * 5), 1); }
 

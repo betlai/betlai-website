@@ -277,10 +277,6 @@ export const TEAM = [
     name: "Devibala Ramakrishnan", role: "Co-Founder & Managing Director", image: "team-devibala",
     text: "Co-founder of Betlai, sharing in the Company's vision and in the responsibility of building it for the next generation.",
   },
-  {
-    name: "Siva Sankar", role: "Operations Manager", image: "team-sivasankar",
-    text: "Manages operations teams, resources and processes to ensure efficiency and achieve company objectives.",
-  },
 ];
 
 // ───────────────────────────────────────────────────────────── vision

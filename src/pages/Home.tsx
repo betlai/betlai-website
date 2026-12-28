@@ -32,8 +32,14 @@ export default function Home() {
             <p className="lockup__tag">{HERO.eyebrow}</p>
           </div>
           <h1 className="hero__title hero__title--home">
-            <span className="line">{page?.heroHeading || HERO.line1}</span>
-            <span className="line">{HERO.line2}</span>
+            {page?.heroHeading ? (
+              <span className="line">{page.heroHeading}</span>
+            ) : (
+              <>
+                <span className="line">{HERO.line1}</span>
+                <span className="line">{HERO.line2}</span>
+              </>
+            )}
           </h1>
           <p className="hero__lead">{page?.heroText || HERO.lead}</p>
         </div>

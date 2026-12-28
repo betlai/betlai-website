@@ -141,7 +141,7 @@
 @media (max-width: 900px) { .long { grid-template-columns: 1fr; } }
 
 /* ── team ── */
-.team { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.4rem, 3vw, 3rem); }
+.team { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.4rem, 3vw, 3rem); max-width: 56rem; margin-inline: auto; }
 .member { text-align: center; }
 .member__photo { width: min(100%, 16.25rem); margin: 0 auto 1.6rem; aspect-ratio: 1; border-radius: 50%; }
 .member__photo .tilt__body { border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 0.3125rem var(--cream), 0 0 0 0.4375rem var(--sage), var(--shadow-card); }

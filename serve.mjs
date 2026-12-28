@@ -19,7 +19,7 @@ const securityHeaders = {
   "x-frame-options": "SAMEORIGIN",
   "referrer-policy": "strict-origin-when-cross-origin",
   "permissions-policy": "camera=(), microphone=(), geolocation=()",
-  "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://betlai-admin.betlaigroup.workers.dev; connect-src 'self' https://betlai-admin.betlaigroup.workers.dev; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'",
+  "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://betlai-admin.betlaigroup.workers.dev https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://betlai-admin.betlaigroup.workers.dev https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'",
 };
 
 createServer(async (req, res) => {
