@@ -63,7 +63,7 @@ export default function Home() {
           <SectionHead
             eyebrow="An integrated betel leaf business"
             title={<span id="home-model">One leaf. A complete value chain.</span>}
-            lead="BETLAI is a betel-leaf-based product company that connects agriculture, processing, innovation and consumer products, from the farm to the finished pack."
+            lead="Betlai is an agricultural innovation company transforming the potential of betel leaves into innovative consumer products through farming, research, processing and sustainable product development."
           />
           <ol className="pillars">
             {PILLARS.map((p, i) => (

@@ -16,8 +16,8 @@ export interface RouteMeta {
 export const ROUTES: RouteMeta[] = [
   {
     key: "home", path: "/", label: "Home", chapter: "Home",
-    title: "BETLAI — Rooted in Tradition. Growing Through Innovation.",
-    description: "BETLAI PRIVATE LIMITED turns betel leaf into modern consumer products: Betel Candy, Betel Brew and Betel Mukwas. Sivagangai, Tamil Nadu.",
+    title: "Betlai",
+    description: "Betlai is an agricultural innovation company transforming the potential of betel leaves into innovative consumer products through farming, research, processing and sustainable product development.",
   },
   {
     key: "story", path: "/story", label: "Our Story", chapter: "Our Story",
