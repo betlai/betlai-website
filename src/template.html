@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -15,8 +16,8 @@
   <meta property="og:url" content="%CANONICAL%" />
   <meta property="og:image" content="%OGIMAGE%" />
   <meta name="twitter:card" content="summary" />
-  <link rel="icon" type="image/png" href="%BASE%favicon.png" />
-  <link rel="apple-touch-icon" href="%BASE%apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="256x256" href="%BASE%favicon.png?v=2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="%BASE%apple-touch-icon.png?v=2" />
   <link rel="preload" as="font" type="font/woff" href="%BASE%assets/fonts/Caladea-Bold.woff" crossorigin />
   <link rel="preload" as="font" type="font/woff" href="%BASE%assets/fonts/Caladea-Italic.woff" crossorigin />
   <link rel="preload" as="font" type="font/woff" href="%BASE%assets/fonts/Carlito-Regular.woff" crossorigin />
@@ -33,14 +34,20 @@
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-S96H2P0NGL"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
+    function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
     gtag('config', 'G-S96H2P0NGL');
   </script>
 </head>
+
 <body data-initial="%INITIAL%">
   <div id="root"><!--APP--></div>
-  <noscript><p style="padding:2rem;font-family:Georgia,serif">BETLAI PRIVATE LIMITED — Rooted in Tradition. Growing Through Innovation. Please enable JavaScript for the full experience, or contact us at betlaigroup@gmail.com · 8807506070.</p></noscript>
+  <noscript>
+    <p style="padding:2rem;font-family:Georgia,serif">BETLAI PRIVATE LIMITED — Rooted in Tradition. Growing Through
+      Innovation. Please enable JavaScript for the full experience, or contact us at betlaigroup@gmail.com · 8807506070.
+    </p>
+  </noscript>
   <script src="%BASE%assets/%APP_JS%" defer></script>
 </body>
+
 </html>
