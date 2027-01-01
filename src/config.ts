@@ -39,7 +39,7 @@ export const FOUNDER = {
  * While this is empty the form validates, then clearly tells the visitor that no backend is connected and
  * offers a "send by email" fallback instead of pretending the message was sent.
  */
-export const FORM_ENDPOINT: string = "https://betlai-admin.betlaigroup.workers.dev/api/contact";
+export const FORM_ENDPOINT: string = "https://admin.betlaigroup.com/api/enquiries/public";
 
 /** Social links – only the profiles BETLAI has provided are shown. */
 export const SOCIAL_LINKS: { id: "instagram" | "facebook" | "linkedin" | "x" | "youtube" | "threads"; label: string; href: string }[] = [

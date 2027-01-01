@@ -97,7 +97,8 @@ export function ContactForm() {
     try {
       const { website: _hp, consent: _c, ...payload } = v;
       const res = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ ...payload, source: "betlai-website" }) });
-      if (!res.ok) throw new Error(`Server replied ${res.status}`);
+      const data = await res.json().catch(() => null) as { ok?: boolean; id?: string | number; error?: string } | null;
+      if (!res.ok) throw new Error(data?.error || `Server replied ${res.status}`);
       setStatus({ s: "sent" });
       setV(empty); setTouched({}); setErrors({}); setSubmitted(false);
     } catch (err) {
