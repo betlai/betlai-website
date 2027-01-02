@@ -5,6 +5,8 @@ import { scrollToId } from "../hooks";
 
 function trackProductClick(p: DisplayProduct) {
   (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag?.("event", "select_item", {
+    item_list_id: "products",
+    item_list_name: "Products",
     items: [{ item_id: p.id, item_name: p.name }],
   });
 }
