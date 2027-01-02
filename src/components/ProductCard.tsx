@@ -3,6 +3,12 @@ import { Img, Tag, Tilt } from "./ui";
 import { Link } from "../router";
 import { scrollToId } from "../hooks";
 
+function trackProductClick(p: DisplayProduct) {
+  (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag?.("event", "select_item", {
+    items: [{ item_id: p.id, item_name: p.name }],
+  });
+}
+
 /** 3D product card: sand disc, packs floating forward on the Z axis, glare following the pointer. */
 export function ProductCard({ p, to, anchor }: { p: DisplayProduct; to?: string; anchor?: boolean }) {
   const inner = (
@@ -30,12 +36,12 @@ export function ProductCard({ p, to, anchor }: { p: DisplayProduct; to?: string;
   );
   if (anchor) {
     return (
-      <a href={`#${p.id}`} className="pcard-link" aria-label={`${p.name}: jump to details`} onClick={(e) => { e.preventDefault(); scrollToId(p.id); }}>
+      <a href={`#${p.id}`} className="pcard-link" aria-label={`${p.name}: jump to details`} onClick={(e) => { e.preventDefault(); trackProductClick(p); scrollToId(p.id); }}>
         {inner}
       </a>
     );
   }
-  return <Link to={to ?? "/products"} className="pcard-link" aria-label={`${p.name}: view products`}>{inner}</Link>;
+  return <Link to={to ?? "/products"} className="pcard-link" aria-label={`${p.name}: view products`} onClick={() => trackProductClick(p)}>{inner}</Link>;
 }
 
 export function ProductCards({ anchor }: { anchor?: boolean }) {
